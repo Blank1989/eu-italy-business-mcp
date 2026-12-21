@@ -49,10 +49,10 @@ test("MCP protocol: initialize + tools/list + tools/call error without key", asy
     const list = await request(2, "tools/list", {});
     const names = list.result.tools.map((t) => t.name);
     assert.deepEqual(names.sort(), [
+      "calculate_late_payment_interest",
       "check_customer_for_invoicing",
       "count_working_days",
       "decode_italian_fiscal_code",
-      "calculate_late_payment_interest",
       "find_cheapest_fuel_italy",
       "find_italian_pa_einvoicing_code",
       "get_public_holidays",
