@@ -1,5 +1,7 @@
 # EU & Italy Business Tools — MCP Server
 
+[![Glama MCP server](https://glama.ai/mcp/servers/Blank1989/eu-italy-business-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Blank1989/eu-italy-business-mcp)
+
 An [MCP](https://modelcontextprotocol.io) server that gives AI agents eight
 practical European/Italian business checks, backed by seven small APIs on
 RapidAPI (free tier: **500 requests/month per API**):
