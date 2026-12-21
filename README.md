@@ -2,8 +2,8 @@
 
 [![Glama MCP server](https://glama.ai/mcp/servers/Blank1989/eu-italy-business-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Blank1989/eu-italy-business-mcp)
 
-An [MCP](https://modelcontextprotocol.io) server that gives AI agents eight
-practical European/Italian business checks, backed by seven small APIs on
+An [MCP](https://modelcontextprotocol.io) server that gives AI agents nine
+practical European/Italian business checks, backed by eight small APIs on
 RapidAPI (free tier: **500 requests/month per API**):
 
 - **EU VAT validation** against the official VIES system
@@ -13,6 +13,7 @@ RapidAPI (free tier: **500 requests/month per API**):
 - **Codice Univoco Ufficio** lookup for FatturaPA e-invoices to Italian
   public administrations (official IPA directory)
 - **Cheapest fuel stations in Italy** from official MIMIT open data
+- **Late-payment interest** on commercial invoices (D.Lgs. 231/2002, ECB + 8)
 
 ## Tools
 
@@ -25,6 +26,7 @@ RapidAPI (free tier: **500 requests/month per API**):
 | `count_working_days` | Working days between two dates (IT, DE, FR, ES) | [EU Working Days & Holidays](https://rapidapi.com/bianchiniluka/api/eu-working-days-holidays) |
 | `find_italian_pa_einvoicing_code` | Codice Univoco Ufficio + PEC of an Italian public administration, by name, tax code, Codice IPA or office code | [Italy PA E-Invoicing Directory API](https://rapidapi.com/bianchiniluka/api/italy-pa-e-invoicing-directory-api) |
 | `find_cheapest_fuel_italy` | Cheapest petrol/diesel/LPG/methane/HVO stations near coordinates or by city/province (MIMIT data, daily) | [Italy Fuel Prices API](https://rapidapi.com/bianchiniluka/api/italy-fuel-prices-api) |
+| `calculate_late_payment_interest` | Statutory interest + €40 recovery on a late-paid invoice | [Italy/EU Late Payment Interest API](https://rapidapi.com/bianchiniluka/api/italy-eu-late-payment-interest-api) |
 | `check_customer_for_invoicing` | Combined VIES VAT lookup + IBAN validation for B2B customer onboarding | [EU Compliance API](https://rapidapi.com/bianchiniluka/api/eu-compliance-api) |
 
 ## Get a free RapidAPI key

@@ -1,4 +1,4 @@
-// RapidAPI client for Luca's seven APIs (profile: bianchiniluka).
+// RapidAPI client for Luca's eight APIs (profile: bianchiniluka).
 // The user's own RapidAPI key comes from the RAPIDAPI_KEY environment
 // variable; no key is ever stored in this package.
 
@@ -40,6 +40,12 @@ export const APIS = {
     host: "italy-pa-e-invoicing-directory-api.p.rapidapi.com",
     hostEnv: "RAPIDAPI_HOST_IPA",
     listing: "https://rapidapi.com/bianchiniluka/api/italy-pa-e-invoicing-directory-api",
+  },
+  latePayment: {
+    name: "Italy/EU Late Payment Interest API",
+    host: "italy-eu-late-payment-interest-api.p.rapidapi.com",
+    hostEnv: "RAPIDAPI_HOST_LATE_PAYMENT",
+    listing: "https://rapidapi.com/bianchiniluka/api/italy-eu-late-payment-interest-api",
   },
   fuel: {
     name: "Italy Fuel Prices API",

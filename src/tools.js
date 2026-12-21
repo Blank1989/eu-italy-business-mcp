@@ -191,6 +191,29 @@ export const TOOLS = [
     },
   },
   {
+    name: "calculate_late_payment_interest",
+    description:
+      "Calculate statutory late-payment interest on an Italian/EU commercial invoice under D.Lgs. 231/2002 " +
+      "(EU Directive 2011/7/EU): ECB reference rate + 8 points (+12 agri-food), split per half-year, plus the " +
+      "EUR 40 fixed recovery sum. Use when a B2B/PA invoice was paid late or is still unpaid past its due date.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        amount: num("Invoice amount in EUR, VAT included."),
+        dueDate: str("Due date, YYYY-MM-DD."),
+        paidDate: str("Payment date, YYYY-MM-DD (use today if still unpaid)."),
+        agriFood: { type: "boolean", description: "Agri-food supply: +12 points instead of +8." },
+      },
+      required: ["amount", "dueDate", "paidDate"],
+    },
+    async run(client, args) {
+      return client.request("latePayment", "/calculate", {
+        query: { amount: args.amount, dueDate: args.dueDate, paidDate: args.paidDate,
+          agriFood: args.agriFood ? "true" : undefined },
+      });
+    },
+  },
+  {
     name: "check_customer_for_invoicing",
     description:
       "Combined pre-invoicing customer check via the EU Compliance API: live VIES VAT lookup (with company name/address) " +

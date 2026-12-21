@@ -1,19 +1,40 @@
 {
   "name": "eu-italy-business-mcp",
-  "version": "0.1.0",
-  "description": "MCP server for EU/Italian business checks: VAT (VIES), IBAN, codice fiscale, working days, Italian PA e-invoicing codes and fuel prices, via RapidAPI.",
+  "version": "0.2.0",
+  "description": "MCP server for EU/Italian business checks: VAT (VIES), IBAN, codice fiscale, working days, Italian PA e-invoicing codes, fuel prices and late-payment interest, via RapidAPI.",
   "type": "module",
-  "bin": { "eu-italy-business-mcp": "src/index.js" },
+  "bin": {
+    "eu-italy-business-mcp": "src/index.js"
+  },
   "main": "src/index.js",
-  "files": ["src", "README.md", "server.json"],
+  "files": [
+    "src",
+    "README.md",
+    "server.json"
+  ],
   "scripts": {
     "start": "node src/index.js",
     "test": "node --test"
   },
-  "keywords": ["mcp", "model-context-protocol", "vat", "vies", "iban", "codice-fiscale", "fatturapa", "italy", "fuel-prices", "rapidapi"],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vat",
+    "vies",
+    "iban",
+    "codice-fiscale",
+    "fatturapa",
+    "italy",
+    "fuel-prices",
+    "rapidapi"
+  ],
   "author": "Luca Bianchini",
   "license": "MIT",
   "mcpName": "io.github.Blank1989/eu-italy-business-mcp",
-  "engines": { "node": ">=18" },
-  "dependencies": { "@modelcontextprotocol/sdk": "^1.32.3" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  }
 }
