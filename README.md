@@ -1,6 +1,6 @@
 # EU & Italy Business Tools — MCP Server
 
-[![Glama MCP server](https://glama.ai/mcp/servers/Blank1989/eu-italy-business-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Blank1989/eu-italy-business-mcp)
+[![Glama MCP server](https://glama.ai/mcp/servers/Blank1989/eu-italy-business-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Blank1989/eu-italy-business-mcp) [![M8ven Score](https://m8ven.ai/badge/mcp/blank1989/eu-italy-business-mcp)](https://m8ven.ai/mcp/blank1989/eu-italy-business-mcp?s=readme)
 
 An [MCP](https://modelcontextprotocol.io) server that gives AI agents nine
 practical European/Italian business checks, backed by eight small APIs on

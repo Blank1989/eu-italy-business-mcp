@@ -1,6 +1,6 @@
 {
   "name": "eu-italy-business-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "MCP server for EU/Italian business checks: VAT (VIES), IBAN, codice fiscale, working days, Italian PA e-invoicing codes, fuel prices and late-payment interest, via RapidAPI.",
   "type": "module",
   "bin": {

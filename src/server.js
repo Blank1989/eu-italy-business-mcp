@@ -8,15 +8,16 @@ import { TOOLS, callTool } from "./tools.js";
 
 export function createServer(client = createClient()) {
   const server = new Server(
-    { name: "eu-italy-business-mcp", version: "0.1.0" },
+    { name: "eu-italy-business-mcp", version: "0.2.1" },
     { capabilities: { tools: {} } }
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: TOOLS.map(({ name, description, inputSchema }) => ({
+    tools: TOOLS.map(({ name, description, inputSchema, annotations }) => ({
       name,
       description,
       inputSchema,
+      annotations,
     })),
   }));
 

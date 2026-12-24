@@ -18,12 +18,12 @@
       "transport": {
         "type": "stdio"
       },
-      "version": "0.2.0"
+      "version": "0.2.1"
     }
   ],
   "repository": {
     "source": "github",
     "url": "https://github.com/Blank1989/eu-italy-business-mcp"
   },
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

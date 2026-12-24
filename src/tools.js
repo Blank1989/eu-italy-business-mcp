@@ -6,6 +6,16 @@ const str = (description) => ({ type: "string", description });
 const num = (description) => ({ type: "number", description });
 const int = (description) => ({ type: "integer", description });
 
+// All tools are read-only lookups/calculations against external APIs:
+// they never modify data, are safe to repeat, and reach an open world
+// of external services.
+const READ_ONLY = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: true,
+};
+
 export const TOOLS = [
   {
     name: "validate_eu_vat_number",
@@ -13,6 +23,7 @@ export const TOOLS = [
       "Validate an EU VAT number in real time against the official VIES system (27 EU countries). " +
       "Use before invoicing a European business customer or applying reverse charge. " +
       "Returns validity and, when VIES provides it, the registered company name and address.",
+    annotations: READ_ONLY,
     inputSchema: {
       type: "object",
       properties: {
@@ -40,6 +51,7 @@ export const TOOLS = [
     description:
       "Validate and parse a SEPA IBAN: mod-97 checksum, country, check digits, bank/branch codes and account number. " +
       "Use before paying a supplier or storing bank details.",
+    annotations: READ_ONLY,
     inputSchema: {
       type: "object",
       properties: {
@@ -58,6 +70,7 @@ export const TOOLS = [
     description:
       "Decode and validate an Italian codice fiscale (personal tax code): date and place of birth, gender and checksum validity. " +
       "Use when onboarding Italian customers/employees or sanity-checking personal data.",
+    annotations: READ_ONLY,
     inputSchema: {
       type: "object",
       properties: {
@@ -76,6 +89,7 @@ export const TOOLS = [
     description:
       "List national public holidays for a year in Italy, Germany, France or Spain. " +
       "Use for delivery-date, payroll and deadline planning.",
+    annotations: READ_ONLY,
     inputSchema: {
       type: "object",
       properties: {
@@ -95,6 +109,7 @@ export const TOOLS = [
     description:
       "Count working days between two dates (weekends and national holidays excluded) for Italy, Germany, France or Spain. " +
       "Use for payment terms, SLAs and shipping estimates.",
+    annotations: READ_ONLY,
     inputSchema: {
       type: "object",
       properties: {
@@ -118,6 +133,7 @@ export const TOOLS = [
       "searching by name, tax code (codice fiscale/partita IVA), Codice IPA or office code. " +
       "Use before issuing an electronic invoice (FatturaPA) to an Italian public body. " +
       "When several offices match, candidates are ranked and flagged ambiguous: prefer the generic Uff_eFatturaPA office.",
+    annotations: READ_ONLY,
     inputSchema: {
       type: "object",
       properties: {
@@ -147,6 +163,7 @@ export const TOOLS = [
       "Find the cheapest petrol/diesel/LPG/methane/HVO stations in Italy from official MIMIT open data, updated daily " +
       "(prices in force at 08:00 the previous day, not real-time). Search near coordinates or by city/province. " +
       "Use for trip planning, fleet costs and price alerts.",
+    annotations: READ_ONLY,
     inputSchema: {
       type: "object",
       properties: {
@@ -196,6 +213,7 @@ export const TOOLS = [
       "Calculate statutory late-payment interest on an Italian/EU commercial invoice under D.Lgs. 231/2002 " +
       "(EU Directive 2011/7/EU): ECB reference rate + 8 points (+12 agri-food), split per half-year, plus the " +
       "EUR 40 fixed recovery sum. Use when a B2B/PA invoice was paid late or is still unpaid past its due date.",
+    annotations: READ_ONLY,
     inputSchema: {
       type: "object",
       properties: {
@@ -219,6 +237,7 @@ export const TOOLS = [
       "Combined pre-invoicing customer check via the EU Compliance API: live VIES VAT lookup (with company name/address) " +
       "and/or SEPA IBAN validation in one call. Use when onboarding a European B2B customer before issuing the first invoice. " +
       "Provide vatCountry+vatNumber, iban, or both.",
+    annotations: READ_ONLY,
     inputSchema: {
       type: "object",
       properties: {
